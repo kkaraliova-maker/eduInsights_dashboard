@@ -34,9 +34,9 @@ export default function Home() {
                     onClick={() => setActiveTab('retention-turnover-subject')} 
                     isActive={activeTab === 'retention-turnover-subject'}
                     tooltip="Staff retention and turnover by subject data"
-                    className="h-auto"
+                    className="h-auto items-start"
                   >
-                    <BarChart className="shrink-0" />
+                    <BarChart className="shrink-0 mt-1" />
                     <span className="flex-wrap">Staff retention and turnover by subject data</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -45,9 +45,10 @@ export default function Home() {
                     onClick={() => setActiveTab('new-teacher-placement')} 
                     isActive={activeTab === 'new-teacher-placement'}
                     tooltip="Placement of new teachers"
+                     className="h-auto items-start"
                   >
-                    <Users />
-                    Placement of new teachers
+                    <Users className="shrink-0 mt-1" />
+                    <span className="flex-wrap">Placement of new teachers</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
@@ -55,9 +56,9 @@ export default function Home() {
                     onClick={() => setActiveTab('trends-over-time')} 
                     isActive={activeTab === 'trends-over-time'}
                     tooltip="Retention and turnover trends over time"
-                    className="h-auto"
+                    className="h-auto items-start"
                   >
-                    <LineChart className="shrink-0"/>
+                    <LineChart className="shrink-0 mt-1"/>
                     <span className="flex-wrap">Retention and turnover trends over time</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -66,9 +67,10 @@ export default function Home() {
                     onClick={() => setActiveTab('pipeline-tracking')} 
                     isActive={activeTab === 'pipeline-tracking'}
                     tooltip="Internal pipeline tracking"
+                     className="h-auto items-start"
                   >
-                    <Briefcase />
-                    Internal pipeline tracking
+                    <Briefcase className="shrink-0 mt-1" />
+                    <span className="flex-wrap">Internal pipeline tracking</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
