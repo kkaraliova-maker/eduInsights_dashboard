@@ -27,8 +27,8 @@ export default function Home() {
         <Header />
         <div className="flex flex-1">
           <Sidebar className="hidden border-r md:flex md:flex-col">
-            <SidebarContent className="pt-4">
-              <SidebarMenu>
+            <SidebarContent>
+              <SidebarMenu style={{ marginTop: '65px' }}>
                 <SidebarMenuItem>
                   <SidebarMenuButton 
                     onClick={() => setActiveTab('retention-turnover-subject')} 
