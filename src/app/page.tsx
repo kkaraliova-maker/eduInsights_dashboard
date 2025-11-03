@@ -25,8 +25,8 @@ export default function Home() {
     <SidebarProvider>
       <div className="flex min-h-screen w-full flex-col bg-muted/40">
         <Header />
-        <div className="flex">
-          <Sidebar className="hidden md:flex md:flex-col md:border-r">
+        <div className="flex flex-1">
+          <Sidebar className="hidden border-r md:flex md:flex-col">
             <SidebarContent>
               <SidebarMenu>
                 <SidebarMenuItem>
@@ -34,9 +34,10 @@ export default function Home() {
                     onClick={() => setActiveTab('retention-turnover-subject')} 
                     isActive={activeTab === 'retention-turnover-subject'}
                     tooltip="Staff retention and turnover by subject data"
+                    className="h-auto"
                   >
-                    <BarChart />
-                    Staff retention and turnover by subject data
+                    <BarChart className="shrink-0" />
+                    <span className="flex-wrap">Staff retention and turnover by subject data</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
@@ -54,9 +55,10 @@ export default function Home() {
                     onClick={() => setActiveTab('trends-over-time')} 
                     isActive={activeTab === 'trends-over-time'}
                     tooltip="Retention and turnover trends over time"
+                    className="h-auto"
                   >
-                    <LineChart />
-                    Retention and turnover trends over time
+                    <LineChart className="shrink-0"/>
+                    <span className="flex-wrap">Retention and turnover trends over time</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
