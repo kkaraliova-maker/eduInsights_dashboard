@@ -14,7 +14,6 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarInset,
 } from "@/components/ui/sidebar";
 import { BarChart, Briefcase, Users, LineChart } from "lucide-react";
 
@@ -25,84 +24,84 @@ export default function Home() {
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full flex-col bg-muted/40">
-        <Sidebar>
-          <SidebarContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton 
-                  onClick={() => setActiveTab('retention-turnover-subject')} 
-                  isActive={activeTab === 'retention-turnover-subject'}
-                  tooltip="Staff retention and turnover by subject data"
-                >
-                  <BarChart />
-                  Staff retention and turnover by subject data
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton 
-                  onClick={() => setActiveTab('new-teacher-placement')} 
-                  isActive={activeTab === 'new-teacher-placement'}
-                  tooltip="Placement of new teachers"
-                >
-                  <Users />
-                  Placement of new teachers
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton 
-                  onClick={() => setActiveTab('trends-over-time')} 
-                  isActive={activeTab === 'trends-over-time'}
-                  tooltip="Retention and turnover trends over time"
-                >
-                  <LineChart />
-                  Retention and turnover trends over time
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton 
-                  onClick={() => setActiveTab('pipeline-tracking')} 
-                  isActive={activeTab === 'pipeline-tracking'}
-                  tooltip="Internal pipeline tracking"
-                >
-                  <Briefcase />
-                  Internal pipeline tracking
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarContent>
-        </Sidebar>
-        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
-          <Header />
+        <Header />
+        <div className="flex">
+          <Sidebar className="hidden md:flex md:flex-col md:border-r">
+            <SidebarContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton 
+                    onClick={() => setActiveTab('retention-turnover-subject')} 
+                    isActive={activeTab === 'retention-turnover-subject'}
+                    tooltip="Staff retention and turnover by subject data"
+                  >
+                    <BarChart />
+                    Staff retention and turnover by subject data
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton 
+                    onClick={() => setActiveTab('new-teacher-placement')} 
+                    isActive={activeTab === 'new-teacher-placement'}
+                    tooltip="Placement of new teachers"
+                  >
+                    <Users />
+                    Placement of new teachers
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton 
+                    onClick={() => setActiveTab('trends-over-time')} 
+                    isActive={activeTab === 'trends-over-time'}
+                    tooltip="Retention and turnover trends over time"
+                  >
+                    <LineChart />
+                    Retention and turnover trends over time
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton 
+                    onClick={() => setActiveTab('pipeline-tracking')} 
+                    isActive={activeTab === 'pipeline-tracking'}
+                    tooltip="Internal pipeline tracking"
+                  >
+                    <Briefcase />
+                    Internal pipeline tracking
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarContent>
+          </Sidebar>
           <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-            <SummaryCards />
-            <Filters />
-            
-            {activeTab === 'retention-turnover-subject' && (
-              <div>
-                <div className="grid gap-4 md:grid-cols-2 lg:gap-6 mt-4">
-                  <RetentionChart />
-                  <TurnoverChart />
+              <SummaryCards />
+              <Filters />
+              
+              {activeTab === 'retention-turnover-subject' && (
+                <div>
+                  <div className="grid gap-4 md:grid-cols-2 lg:gap-6 mt-4">
+                    <RetentionChart />
+                    <TurnoverChart />
+                  </div>
+                  <div className="mt-6">
+                    <DistrictDataTable />
+                  </div>
                 </div>
-                <div className="mt-6">
-                  <DistrictDataTable />
+              )}
+              {activeTab === 'new-teacher-placement' && (
+                <div className="flex items-center justify-center h-96">
+                  <p className="text-muted-foreground">Placement of new teachers data will be shown here.</p>
                 </div>
-              </div>
-            )}
-            {activeTab === 'new-teacher-placement' && (
-              <div className="flex items-center justify-center h-96">
-                <p className="text-muted-foreground">Placement of new teachers data will be shown here.</p>
-              </div>
-            )}
-            {activeTab === 'trends-over-time' && (
-              <div className="flex items-center justify-center h-96">
-                <p className="text-muted-foreground">Retention and turnover trends over time data will be shown here.</p>
-              </div>
-            )}
-            {activeTab === 'pipeline-tracking' && (
-              <div className="flex items-center justify-center h-96">
-                <p className="text-muted-foreground">Internal pipeline tracking data will be shown here.</p>
-              </div>
-            )}
+              )}
+              {activeTab === 'trends-over-time' && (
+                <div className="flex items-center justify-center h-96">
+                  <p className="text-muted-foreground">Retention and turnover trends over time data will be shown here.</p>
+                </div>
+              )}
+              {activeTab === 'pipeline-tracking' && (
+                <div className="flex items-center justify-center h-96">
+                  <p className="text-muted-foreground">Internal pipeline tracking data will be shown here.</p>
+                </div>
+              )}
           </main>
         </div>
       </div>
