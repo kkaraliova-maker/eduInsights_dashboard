@@ -1,5 +1,4 @@
 import {
-  Menu,
   School,
   Download,
 } from "lucide-react";
@@ -13,10 +12,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Filters from "./filters";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export default function Header() {
   const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
@@ -24,6 +22,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
       <div className="flex w-full items-center gap-2 md:w-auto">
+        <SidebarTrigger />
         <School className="h-6 w-6 text-primary" />
         <h1 className="text-lg font-semibold text-foreground">
           EduInsights Dashboard
