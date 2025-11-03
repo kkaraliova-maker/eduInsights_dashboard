@@ -10,7 +10,6 @@ import TurnoverChart from "@/components/dashboard/turnover-chart";
 import {
   SidebarProvider,
   Sidebar,
-  SidebarHeader,
   SidebarContent,
   SidebarMenu,
   SidebarMenuItem,
@@ -25,7 +24,7 @@ export default function Home() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full flex-col">
+      <div className="flex w-full flex-col">
         <Sidebar>
           <SidebarContent>
             <SidebarMenu>
