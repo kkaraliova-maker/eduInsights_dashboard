@@ -20,7 +20,7 @@ export default function Header() {
   const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
 
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <div className="flex w-full items-center gap-2 md:w-auto">
         <SidebarTrigger />
         <School className="h-6 w-6 text-primary" />

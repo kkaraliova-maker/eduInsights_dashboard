@@ -24,7 +24,7 @@ export default function Home() {
 
   return (
     <SidebarProvider>
-      <div className="flex w-full flex-col">
+      <div className="flex min-h-screen w-full flex-col bg-muted/40">
         <Sidebar>
           <SidebarContent>
             <SidebarMenu>
@@ -71,7 +71,7 @@ export default function Home() {
             </SidebarMenu>
           </SidebarContent>
         </Sidebar>
-        <SidebarInset>
+        <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
           <Header />
           <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
             <SummaryCards />
@@ -104,7 +104,7 @@ export default function Home() {
               </div>
             )}
           </main>
-        </SidebarInset>
+        </div>
       </div>
     </SidebarProvider>
   );
