@@ -27,7 +27,7 @@ export default function Home() {
         <Header />
         <div className="flex flex-1">
           <Sidebar className="hidden border-r md:flex md:flex-col">
-            <SidebarContent>
+            <SidebarContent className="mt-4">
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton 
