@@ -7,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { Card, CardContent } from "@/components/ui/card";
 import { Filter } from "lucide-react";
 
 const filterGroups = [
@@ -63,18 +63,12 @@ const filterGroups = [
 
 export default function Filters() {
   return (
-    <div className="flex h-full max-h-screen flex-col">
-      <div className="flex h-16 items-center border-b px-4 lg:px-6">
-        <div className="flex items-center gap-2 font-semibold">
-          <Filter className="h-5 w-5 text-primary" />
-          <span>Filters</span>
-        </div>
-      </div>
-      <ScrollArea className="flex-1">
-        <div className="space-y-6 p-4 lg:p-6">
+    <Card>
+      <CardContent className="p-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-8 gap-4 items-center">
           {filterGroups.map((group) => (
             <div key={group.id} className="grid w-full items-center gap-1.5">
-              <Label htmlFor={group.id}>{group.label}</Label>
+              <Label htmlFor={group.id} className="text-xs">{group.label}</Label>
               <Select>
                 <SelectTrigger id={group.id}>
                   <SelectValue placeholder={group.placeholder} />
@@ -90,10 +84,10 @@ export default function Filters() {
             </div>
           ))}
         </div>
-      </ScrollArea>
-      <div className="mt-auto border-t p-4">
-        <Button className="w-full">Apply Filters</Button>
-      </div>
-    </div>
+        <div className="flex justify-end mt-4">
+          <Button>Apply Filters</Button>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
