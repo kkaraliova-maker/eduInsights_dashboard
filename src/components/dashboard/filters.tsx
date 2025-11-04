@@ -64,7 +64,7 @@ const filterGroups = [
 ];
 
 export default function Filters({ onApplyFilters }: { onApplyFilters: (filters: any) => void }) {
-  const [selectedFilters, setSelectedFilters] = useState<Record<string, string>>({});
+  const [selectedFilters, setSelectedFilters] = useState<Record<string, string>>({ 'academic-year': '2023-2024' });
 
   const handleSelectChange = (id: string, value: string) => {
     setSelectedFilters(prev => ({ ...prev, [id]: value }));
@@ -81,7 +81,7 @@ export default function Filters({ onApplyFilters }: { onApplyFilters: (filters: 
           {filterGroups.map((group) => (
             <div key={group.id} className="grid w-full items-center gap-1.5">
               <Label htmlFor={group.id} className="text-xs">{group.label}</Label>
-              <Select onValueChange={(value) => handleSelectChange(group.id, value)}>
+              <Select onValueChange={(value) => handleSelectChange(group.id, value)} defaultValue={group.id === 'academic-year' ? '2023-2024' : undefined}>
                 <SelectTrigger id={group.id}>
                   <SelectValue placeholder={group.placeholder} />
                 </SelectTrigger>

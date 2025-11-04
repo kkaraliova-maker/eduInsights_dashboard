@@ -104,11 +104,11 @@ const initialPlacementByStudentGroupData = [
 ];
 
 const initialYearByYearData = [
-    { year: '2020', "Employed in district": 77, "Moved to another district": 11, "Employed in another LEA": 12 },
-    { year: '2021', "Employed in district": 77, "Moved to another district": 12, "Employed in another LEA": 11 },
-    { year: '2022', "Employed in district": 75, "Moved to another district": 11, "Employed in another LEA": 14 },
-    { year: '2023', "Employed in district": 78, "Moved to another district": 6, "Employed in another LEA": 16 },
-    { year: '2024', "Employed in district": 80, "Moved to another district": 5, "Employed in another LEA": 15 },
+    { year: '2020', "employedInDistrict": 77, "movedToAnotherDistrict": 11, "employedInAnotherDistrict": 12 },
+    { year: '2021', "employedInDistrict": 77, "movedToAnotherDistrict": 12, "employedInAnotherDistrict": 11 },
+    { year: '2022', "employedInDistrict": 75, "movedToAnotherDistrict": 11, "employedInAnotherDistrict": 14 },
+    { year: '2023', "employedInDistrict": 78, "movedToAnotherDistrict": 6, "employedInAnotherDistrict": 16 },
+    { year: '2024', "employedInDistrict": 80, "movedToAnotherDistrict": 5, "employedInAnotherDistrict": 15 },
 ];
 
 const initialPipelineStagesData = [
@@ -132,7 +132,8 @@ const initialPipelineSourceData = [
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("retention-turnover-subject");
-  const [filters, setFilters] = useState<any>({});
+  const [filters, setFilters] = useState<any>({ 'academic-year': '2023-2024' });
+  const [academicYear, setAcademicYear] = useState('2023-2024');
 
   const [retentionData, setRetentionData] = useState(initialRetentionData);
   const [turnoverData, setTurnoverData] = useState(initialTurnoverData);
@@ -146,6 +147,14 @@ export default function Home() {
 
   const handleApplyFilters = (newFilters: any) => {
     setFilters(newFilters);
+    if (newFilters['academic-year']) {
+      const yearLabel = {
+        '2023-2024': '2023-2024',
+        '2022-2023': '2022-2023',
+        '2021-2022': '2021-2022',
+      }[newFilters['academic-year']];
+      setAcademicYear(yearLabel || '2023-2024');
+    }
   };
 
   const downloadReport = () => {
@@ -191,9 +200,9 @@ export default function Home() {
       // Tab 3
       setYearByYearData(initialYearByYearData.map(d => ({
         ...d,
-        "Employed in district": d["Employed in district"] - Math.floor(Math.random() * 5),
-        "Moved to another district": d["Moved to another district"] + Math.floor(Math.random() * 3),
-        "Employed in another LEA": d["Employed in another LEA"] + Math.floor(Math.random() * 2),
+        "employedInDistrict": d["employedInDistrict"] - Math.floor(Math.random() * 5),
+        "movedToAnotherDistrict": d["movedToAnotherDistrict"] + Math.floor(Math.random() * 3),
+        "employedInAnotherDistrict": d["employedInAnotherDistrict"] + Math.floor(Math.random() * 2),
       })));
 
       // Tab 4
@@ -263,8 +272,8 @@ export default function Home() {
                   <Filters onApplyFilters={handleApplyFilters} />
                   <SummaryCards />
                   <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2 lg:gap-6 mt-6">
-                    <RetentionChart data={retentionData} />
-                    <TurnoverChart data={turnoverData} />
+                    <RetentionChart data={retentionData} academicYear={academicYear} />
+                    <TurnoverChart data={turnoverData} academicYear={academicYear} />
                   </div>
                   <div className="mt-6">
                     <DistrictDataTable data={districtData} />
@@ -287,21 +296,25 @@ export default function Home() {
                 </>
               )}
               {activeTab === 'trends-over-time' && (
-                <div className="space-y-6">
+                 <>
                   <Filters onApplyFilters={handleApplyFilters}/>
-                  <TrendsSummaryCards />
-                  <YearByYearChart data={yearByYearData} />
-                </div>
+                  <div className="space-y-6">
+                    <TrendsSummaryCards />
+                    <YearByYearChart data={yearByYearData} />
+                  </div>
+                </>
               )}
               {activeTab === 'pipeline-tracking' && (
-                <div className="space-y-6">
+                <>
                   <Filters onApplyFilters={handleApplyFilters}/>
-                  <PipelineSummaryCards />
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <PipelineStagesChart data={pipelineStagesData} />
-                    <PipelineSourceChart data={pipelineSourceData} />
+                  <div className="space-y-6">
+                    <PipelineSummaryCards />
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <PipelineStagesChart data={pipelineStagesData} />
+                      <PipelineSourceChart data={pipelineSourceData} />
+                    </div>
                   </div>
-                </div>
+                </>
               )}
           </main>
         </div>

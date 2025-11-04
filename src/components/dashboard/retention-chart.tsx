@@ -21,12 +21,12 @@ const chartConfig = {
   },
 };
 
-export default function RetentionChart({ data }: { data: any[] }) {
+export default function RetentionChart({ data, academicYear }: { data: any[], academicYear: string }) {
   return (
     <Card>
       <CardHeader>
         <CardTitle>Staff Retention by Subject</CardTitle>
-        <CardDescription>Academic Year 2023-2024</CardDescription>
+        <CardDescription>Academic Year {academicYear}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px] w-full">

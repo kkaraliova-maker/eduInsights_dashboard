@@ -21,12 +21,12 @@ const chartConfig = {
   },
 };
 
-export default function TurnoverChart({ data }: { data: any[] }) {
+export default function TurnoverChart({ data, academicYear }: { data: any[], academicYear: string }) {
   return (
     <Card>
       <CardHeader>
         <CardTitle>Staff Turnover by Subject</CardTitle>
-        <CardDescription>Academic Year 2023-2024</CardDescription>
+        <CardDescription>Academic Year {academicYear}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
