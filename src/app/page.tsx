@@ -16,73 +16,76 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { BarChart, Briefcase, Users, LineChart } from "lucide-react";
+import PlacementBySchoolLevelDonutChart from '@/components/dashboard/placement-by-school-level-donut-chart';
+import PlacementBySchoolLevelBarChart from '@/components/dashboard/placement-by-school-level-bar-chart';
+import PlacementByStudentGroupDonutChart from '@/components/dashboard/placement-by-student-group-donut-chart';
+import PlacementByStudentGroupBarChart from '@/components/dashboard/placement-by-student-group-bar-chart';
 
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("retention-turnover-subject");
 
   return (
+    <Sidebar>
       <div className="flex min-h-screen w-full flex-col bg-muted/40">
-        <Header />
+        <Header>
+          <SidebarTrigger className="md:hidden" />
+        </Header>
         <div className="flex flex-1">
-          <Sidebar className="hidden border-r md:flex md:flex-col">
-            <SidebarTrigger className="md:hidden" />
-            <SidebarContent>
+          <SidebarContent className="hidden border-r md:flex md:flex-col p-2">
               <SidebarMenu style={{ marginTop: '65px' }}>
-                <SidebarMenuItem>
-                  <SidebarMenuButton 
-                    onClick={() => setActiveTab('retention-turnover-subject')} 
-                    isActive={activeTab === 'retention-turnover-subject'}
-                    tooltip="Staff retention and turnover by subject data"
-                    className="h-auto items-start"
-                  >
-                    <BarChart className="shrink-0 mt-1" />
-                    <span className="flex-wrap">Staff retention and turnover by subject data</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton 
-                    onClick={() => setActiveTab('new-teacher-placement')} 
-                    isActive={activeTab === 'new-teacher-placement'}
-                    tooltip="Placement of new teachers"
-                     className="h-auto items-start"
-                  >
-                    <Users className="shrink-0 mt-1" />
-                    <span className="flex-wrap">Placement of new teachers</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton 
-                    onClick={() => setActiveTab('trends-over-time')} 
-                    isActive={activeTab === 'trends-over-time'}
-                    tooltip="Retention and turnover trends over time"
-                    className="h-auto items-start"
-                  >
-                    <LineChart className="shrink-0 mt-1"/>
-                    <span className="flex-wrap">Retention and turnover trends over time</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton 
-                    onClick={() => setActiveTab('pipeline-tracking')} 
-                    isActive={activeTab === 'pipeline-tracking'}
-                    tooltip="Internal pipeline tracking"
-                     className="h-auto items-start"
-                  >
-                    <Briefcase className="shrink-0 mt-1" />
-                    <span className="flex-wrap">Internal pipeline tracking</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarContent>
-          </Sidebar>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      onClick={() => setActiveTab('retention-turnover-subject')}
+                      isActive={activeTab === 'retention-turnover-subject'}
+                      tooltip="Staff retention and turnover by subject data"
+                      className="h-auto items-start"
+                    >
+                      <BarChart className="shrink-0 mt-1" />
+                      <span className="flex-wrap">Staff retention and turnover by subject data</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton 
+                      onClick={() => setActiveTab('new-teacher-placement')} 
+                      isActive={activeTab === 'new-teacher-placement'}
+                      tooltip="Placement of new teachers"
+                       className="h-auto items-start"
+                    >
+                      <Users className="shrink-0 mt-1" />
+                      <span className="flex-wrap">Placement of new teachers</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton 
+                      onClick={() => setActiveTab('trends-over-time')} 
+                      isActive={activeTab === 'trends-over-time'}
+                      tooltip="Retention and turnover trends over time"
+                      className="h-auto items-start"
+                    >
+                      <LineChart className="shrink-0 mt-1"/>
+                      <span className="flex-wrap">Retention and turnover trends over time</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton 
+                      onClick={() => setActiveTab('pipeline-tracking')} 
+                      isActive={activeTab === 'pipeline-tracking'}
+                      tooltip="Internal pipeline tracking"
+                       className="h-auto items-start"
+                    >
+                      <Briefcase className="shrink-0 mt-1" />
+                      <span className="flex-wrap">Internal pipeline tracking</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+          </SidebarContent>
           <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
-              <Filters />
-              <SummaryCards />
-              
               {activeTab === 'retention-turnover-subject' && (
                 <div>
-                  <div className="grid gap-4 md:grid-cols-2 lg:gap-6 mt-4">
+                  <Filters />
+                  <SummaryCards />
+                  <div className="grid gap-4 md:grid-cols-2 lg:gap-6 mt-6">
                     <RetentionChart />
                     <TurnoverChart />
                   </div>
@@ -92,8 +95,18 @@ export default function Home() {
                 </div>
               )}
               {activeTab === 'new-teacher-placement' && (
-                <div className="flex items-center justify-center h-96">
-                  <p className="text-muted-foreground">Placement of new teachers data will be shown here.</p>
+                <div>
+                  <Filters />
+                  <div className="grid gap-6 mt-6">
+                   <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
+                      <PlacementBySchoolLevelDonutChart />
+                      <PlacementBySchoolLevelBarChart />
+                    </div>
+                    <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
+                      <PlacementByStudentGroupDonutChart />
+                      <PlacementByStudentGroupBarChart />
+                    </div>
+                  </div>
                 </div>
               )}
               {activeTab === 'trends-over-time' && (
@@ -109,5 +122,6 @@ export default function Home() {
           </main>
         </div>
       </div>
+    </Sidebar>
   );
 }

@@ -103,15 +103,7 @@ const Sidebar = React.forwardRef<
                 </SheetContent>
               </Sheet>
             ) : (
-              <div
-                data-sidebar="sidebar"
-                data-variant={variant}
-                data-side={side}
-                className={cn("h-full w-[--sidebar-width] flex flex-col bg-sidebar text-sidebar-foreground", className)}
-                {...props}
-              >
-                {children}
-              </div>
+             <>{children}</>
             )}
           </div>
         </TooltipProvider>
@@ -233,14 +225,15 @@ const SidebarContent = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"div">
 >(({ className, ...props }, ref) => {
+  const { isMobile } = useSidebar();
+  if (isMobile) {
+    return null;
+  }
   return (
     <div
       ref={ref}
-      data-sidebar="content"
-      className={cn(
-        "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
-        className
-      )}
+      data-sidebar="sidebar"
+      className={cn("h-full w-[--sidebar-width] flex flex-col bg-sidebar text-sidebar-foreground", className)}
       {...props}
     />
   )
@@ -594,4 +587,3 @@ export {
   SidebarTrigger,
   useSidebar,
 }
-

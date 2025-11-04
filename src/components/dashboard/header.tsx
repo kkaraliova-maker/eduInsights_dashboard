@@ -1,4 +1,5 @@
 
+
 import {
   School,
   Download,
@@ -15,15 +16,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 
-export default function Header() {
+export default function Header({ children }: { children?: React.ReactNode }) {
   const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:px-6">
       <div className="flex items-center gap-2">
-        
+        {children}
         <School className="h-6 w-6 text-primary" />
         <h1 className="text-lg font-semibold text-foreground">
           EduInsights Dashboard
