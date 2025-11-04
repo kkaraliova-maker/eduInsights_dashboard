@@ -24,7 +24,7 @@ const summaryData = [
     icon: ArrowRightLeft,
   },
   {
-    title: 'Avg. "Employed in another district"',
+    title: 'Avg. "Employed in another LEA"',
     value: "13.6%",
     change: "+0.75%",
     changeType: "positive",

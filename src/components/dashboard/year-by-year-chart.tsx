@@ -11,11 +11,11 @@ import {
 import { ChartContainer } from "@/components/ui/chart"
 
 const chartData = [
-  { year: 2020, employedInDistrict: 77, movedToAnotherDistrict: 11, employedInAnotherDistrict: 12 },
-  { year: 2021, employedInDistrict: 77, movedToAnotherDistrict: 12, employedInAnotherDistrict: 11 },
-  { year: 2022, employedInDistrict: 75, movedToAnotherDistrict: 11, employedInAnotherDistrict: 14 },
-  { year: 2023, employedInDistrict: 78, movedToAnotherDistrict: 6, employedInAnotherDistrict: 16 },
-  { year: 2024, employedInDistrict: 80, movedToAnotherDistrict: 5, employedInAnotherDistrict: 15 },
+  { year: 2020, employedInDistrict: 77, movedToAnotherDistrict: 11, employedInAnotherLEA: 12 },
+  { year: 2021, employedInDistrict: 77, movedToAnotherDistrict: 12, employedInAnotherLEA: 11 },
+  { year: 2022, employedInDistrict: 75, movedToAnotherDistrict: 11, employedInAnotherLEA: 14 },
+  { year: 2023, employedInDistrict: 78, movedToAnotherDistrict: 6, employedInAnotherLEA: 16 },
+  { year: 2024, employedInDistrict: 80, movedToAnotherDistrict: 5, employedInAnotherLEA: 15 },
 ];
 
 
@@ -72,8 +72,8 @@ export default function YearByYearChart() {
                     <Bar dataKey="movedToAnotherDistrict" name="Moved to another district" stackId="a" fill="hsl(var(--accent))">
                         <LabelList dataKey="movedToAnotherDistrict" position="center" formatter={(value: number) => `${value}%`} className="fill-accent-foreground" />
                     </Bar>
-                     <Bar dataKey="employedInAnotherDistrict" name="Employed in another district" stackId="a" fill="hsl(var(--chart-2))" >
-                        <LabelList dataKey="employedInAnotherDistrict" position="center" formatter={(value: number) => `${value}%`} className="fill-primary-foreground" />
+                     <Bar dataKey="employedInAnotherLEA" name="Employed in another LEA" stackId="a" fill="hsl(var(--chart-2))" >
+                        <LabelList dataKey="employedInAnotherLEA" position="center" formatter={(value: number) => `${value}%`} className="fill-primary-foreground" />
                     </Bar>
                 </BarChart>
             </ResponsiveContainer>
