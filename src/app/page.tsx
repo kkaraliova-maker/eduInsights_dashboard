@@ -1,6 +1,8 @@
 
 'use client'
 import { useState, useEffect } from 'react';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import DistrictDataTable from "@/components/dashboard/district-data-table";
 import Filters from "@/components/dashboard/filters";
 import Header from "@/components/dashboard/header";
@@ -103,23 +105,23 @@ export default function Home() {
       return;
     }
 
-    const headers = Object.keys(dataToDownload[0]);
-    const csvContent = [
-      headers.join(','),
-      ...dataToDownload.map(row => headers.map(header => (row as any)[header]).join(','))
-    ].join('\n');
+    const doc = new jsPDF();
+    
+    doc.text("District Data Report", 14, 16);
 
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    if (link.href) {
-      URL.revokeObjectURL(link.href);
-    }
-    const url = URL.createObjectURL(blob);
-    link.href = url;
-    link.setAttribute('download', 'district-report.csv');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    autoTable(doc, {
+      startY: 22,
+      head: [['District', 'Total Teachers', 'Retention Rate', 'Attrition Rate', 'Status']],
+      body: dataToDownload.map(row => [
+        row.district,
+        row.teachers,
+        row.retention,
+        row.attrition,
+        row.status,
+      ]),
+    });
+    
+    doc.save('district-report.pdf');
   };
 
   useEffect(() => {
@@ -185,7 +187,7 @@ export default function Home() {
                       <span className="flex-wrap">Internal pipeline tracking</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                </SidebarMenu>
+              </SidebarMenu>
           </SidebarContent>
           <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
               {activeTab === 'retention-turnover-subject' && (
