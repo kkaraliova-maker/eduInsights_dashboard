@@ -22,6 +22,9 @@ import PlacementByStudentGroupDonutChart from '@/components/dashboard/placement-
 import PlacementByStudentGroupBarChart from '@/components/dashboard/placement-by-student-group-bar-chart';
 import TrendsSummaryCards from '@/components/dashboard/trends-summary-cards';
 import YearByYearChart from '@/components/dashboard/year-by-year-chart';
+import PipelineSummaryCards from '@/components/dashboard/pipeline-summary-cards';
+import PipelineStagesChart from '@/components/dashboard/pipeline-stages-chart';
+import PipelineSourceChart from '@/components/dashboard/pipeline-source-chart';
 
 
 export default function Home() {
@@ -87,7 +90,7 @@ export default function Home() {
                 <>
                   <Filters />
                   <SummaryCards />
-                  <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-1 lg:gap-6 mt-6">
+                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2 lg:gap-6 mt-6">
                     <RetentionChart />
                     <TurnoverChart />
                   </div>
@@ -119,8 +122,13 @@ export default function Home() {
                 </div>
               )}
               {activeTab === 'pipeline-tracking' && (
-                <div className="flex items-center justify-center h-96">
-                  <p className="text-muted-foreground">Internal pipeline tracking data will be shown here.</p>
+                <div className="space-y-6">
+                  <Filters />
+                  <PipelineSummaryCards />
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <PipelineStagesChart />
+                    <PipelineSourceChart />
+                  </div>
                 </div>
               )}
           </main>
