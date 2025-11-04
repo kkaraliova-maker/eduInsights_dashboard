@@ -87,7 +87,7 @@ export default function Home() {
                 <>
                   <Filters />
                   <SummaryCards />
-                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2 lg:gap-6 mt-6">
+                  <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-1 lg:gap-6 mt-6">
                     <RetentionChart />
                     <TurnoverChart />
                   </div>
@@ -115,7 +115,6 @@ export default function Home() {
                 <div className="space-y-6">
                   <Filters />
                   <TrendsSummaryCards />
-                  <YearByYearChart />
                 </div>
               )}
               {activeTab === 'pipeline-tracking' && (
