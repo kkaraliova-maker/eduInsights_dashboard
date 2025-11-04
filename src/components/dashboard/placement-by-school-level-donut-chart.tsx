@@ -15,17 +15,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
-
-const chartData = [
-  { name: "General", value: 55422, fill: "hsl(var(--primary))" },
-  { name: "Special", value: 12670, fill: "hsl(var(--chart-2))" },
-  { name: "Bilingual/ESL", value: 6220, fill: "hsl(var(--chart-3))" },
-  { name: "CTE", value: 4982, fill: "hsl(var(--chart-4))" },
-  { name: "Other", value: 4378, fill: "hsl(var(--chart-5))" },
-  { name: "No data", value: 2754, fill: "hsl(var(--muted))" },
-  { name: "Compensatory", value: 2123, fill: "hsl(var(--accent))" },
-  { name: "Gifted and talented", value: 1543, fill: "hsl(var(--destructive))" },
-];
+import { useMemo } from "react"
 
 
 const chartConfig = {
@@ -58,7 +48,11 @@ const chartConfig = {
   },
 }
 
-export default function PlacementBySchoolLevelDonutChart() {
+export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[] }) {
+    const totalPlacements = useMemo(() => {
+        return data.reduce((acc, curr) => acc + curr.value, 0);
+    }, [data]);
+
   return (
     <Card>
       <CardHeader>
@@ -75,7 +69,7 @@ export default function PlacementBySchoolLevelDonutChart() {
               content={<ChartTooltipContent hideLabel />}
             />
             <Pie
-              data={chartData}
+              data={data}
               dataKey="value"
               nameKey="name"
               innerRadius={80}
@@ -89,7 +83,7 @@ export default function PlacementBySchoolLevelDonutChart() {
                 dominantBaseline="middle"
                 className="text-3xl font-bold"
               >
-                90,092
+                {totalPlacements.toLocaleString()}
               </text>
           </PieChart>
         </ChartContainer>

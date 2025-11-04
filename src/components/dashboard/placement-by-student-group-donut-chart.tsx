@@ -15,15 +15,6 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart"
 
-const chartData = [
-    { name: "Elementary", value: 31768, fill: "hsl(var(--primary))" },
-    { name: "High School", value: 25422, fill: "hsl(var(--chart-2))" },
-    { name: "Middle School", value: 18945, fill: "hsl(var(--chart-3))" },
-    { name: "Multi-level", value: 11234, fill: "hsl(var(--chart-4))" },
-    { name: "No data", value: 2754, fill: "hsl(var(--muted))" },
-  ];
-  
-  
   const chartConfig = {
     value: {
       label: "Placements",
@@ -45,7 +36,7 @@ const chartData = [
       },
   }
 
-export default function PlacementByStudentGroupDonutChart() {
+export default function PlacementByStudentGroupDonutChart({ data }: { data: any[] }) {
   return (
     <Card>
       <CardHeader>
@@ -62,7 +53,7 @@ export default function PlacementByStudentGroupDonutChart() {
               content={<ChartTooltipContent hideLabel />}
             />
             <Pie
-              data={chartData}
+              data={data}
               dataKey="value"
               nameKey="name"
               innerRadius={80}

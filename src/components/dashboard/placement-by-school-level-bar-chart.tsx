@@ -11,19 +11,13 @@ import {
 } from "@/components/ui/card"
 import { ChartContainer } from "@/components/ui/chart"
 
-const chartData = [
-  { level: "General", count: 55422, fill: "hsl(var(--primary))" },
-  { level: "Special", count: 12670, fill: "hsl(var(--primary))" },
-  { level: "Bilingual/ESL", count: 6220, fill: "hsl(var(--primary))" },
-  { level: "CTE", count: 4982, fill: "hsl(var(--primary))" },
-  { level: "Other", count: 4378, fill: "hsl(var(--primary))" },
-  { level: "No data", count: 2754, fill: "hsl(var(--primary))" },
-  { level: "Compensatory", count: 2123, fill: "hsl(var(--primary))" },
-  { level: "Gifted and talented", count: 1543, fill: "hsl(var(--primary))" },
-];
+export default function PlacementBySchoolLevelBarChart({ data }: { data: any[] }) {
+  const chartData = data.map(item => ({
+      level: item.name,
+      count: item.value,
+      fill: "hsl(var(--primary))"
+  }))
 
-
-export default function PlacementBySchoolLevelBarChart() {
   return (
     <Card>
       <CardHeader>

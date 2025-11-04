@@ -11,16 +11,13 @@ import {
 } from "@/components/ui/card"
 import { ChartContainer } from "@/components/ui/chart"
 
-const chartData = [
-  { group: "Elementary", count: 31768, fill: "hsl(var(--primary))" },
-  { group: "High School", count: 25422, fill: "hsl(var(--primary))" },
-  { group: "Middle School", count: 18945, fill: "hsl(var(--primary))" },
-  { group: "Multi-level", count: 11234, fill: "hsl(var(--primary))" },
-  { group: "No data", count: 2754, fill: "hsl(var(--primary))" },
-];
+export default function PlacementByStudentGroupBarChart({ data }: { data: any[] }) {
+  const chartData = data.map(item => ({
+      group: item.name,
+      count: item.value,
+      fill: "hsl(var(--primary))"
+  }))
 
-
-export default function PlacementByStudentGroupBarChart() {
   return (
     <Card>
       <CardHeader>

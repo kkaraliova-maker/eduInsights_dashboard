@@ -4,39 +4,6 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, LabelList } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const data = [
-  {
-    year: '2020',
-    employedInDistrict: 77,
-    movedToAnotherDistrict: 11,
-    employedInAnotherDistrict: 12,
-  },
-  {
-    year: '2021',
-    employedInDistrict: 77,
-    movedToAnotherDistrict: 12,
-    employedInAnotherDistrict: 11,
-  },
-  {
-    year: '2022',
-    employedInDistrict: 75,
-    movedToAnotherDistrict: 11,
-    employedInAnotherDistrict: 14,
-  },
-  {
-    year: '2023',
-    employedInDistrict: 78,
-    movedToAnotherDistrict: 6,
-    employedInAnotherDistrict: 16,
-  },
-  {
-    year: '2024',
-    employedInDistrict: 80,
-    movedToAnotherDistrict: 5,
-    employedInAnotherDistrict: 15,
-  },
-];
-
 const CustomLegend = (props: any) => {
   const { payload } = props;
   return (
@@ -52,7 +19,7 @@ const CustomLegend = (props: any) => {
 };
 
 
-export default function YearByYearChart() {
+export default function YearByYearChart({ data }: { data: any[] }) {
   return (
     <Card>
       <CardHeader>

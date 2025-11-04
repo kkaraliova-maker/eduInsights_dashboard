@@ -9,35 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-const data = [
-  {
-    value: 480,
-    name: 'Applied',
-    fill: 'hsl(var(--primary))',
-  },
-  {
-    value: 320,
-    name: 'Screened',
-    fill: 'hsl(var(--chart-2))',
-  },
-  {
-    value: 210,
-    name: 'Interviewed',
-    fill: 'hsl(var(--chart-3))',
-  },
-  {
-    value: 120,
-    name: 'Offered',
-    fill: 'hsl(var(--chart-4))',
-  },
-  {
-    value: 95,
-    name: 'Hired',
-    fill: 'hsl(var(--chart-5))',
-  },
-];
-
-export default function PipelineStagesChart() {
+export default function PipelineStagesChart({ data }: { data: any[] }) {
   return (
     <Card>
       <CardHeader>

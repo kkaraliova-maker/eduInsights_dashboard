@@ -10,17 +10,7 @@ import {
 } from "@/components/ui/card"
 import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart"
 
-const chartData = [
-  { source: "State University", candidates: 125, fill: "hsl(var(--primary))" },
-  { source: "City College", candidates: 98, fill: "hsl(var(--primary))" },
-  { source: "Online Portals", candidates: 75, fill: "hsl(var(--primary))" },
-  { source: "Referrals", candidates: 62, fill: "hsl(var(--primary))" },
-  { source: "Other Districts", candidates: 55, fill: "hsl(var(--primary))" },
-  { source: "Job Fairs", candidates: 41, fill: "hsl(var(--primary))" },
-  { source: "Other", candidates: 24, fill: "hsl(var(--primary))" },
-];
-
-export default function PipelineSourceChart() {
+export default function PipelineSourceChart({ data }: { data: any[] }) {
   return (
     <Card>
       <CardHeader>
@@ -30,7 +20,7 @@ export default function PipelineSourceChart() {
       <CardContent>
         <ChartContainer config={{}} className="h-[300px] w-full">
             <BarChart 
-                data={chartData} 
+                data={data} 
                 layout="vertical"
                 margin={{ left: 20, right: 20 }}
             >
