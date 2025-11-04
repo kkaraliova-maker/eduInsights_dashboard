@@ -40,18 +40,20 @@ export default function TrendsSummaryCards() {
         {summaryData.map((item, index) => (
             <Card key={index}>
             <CardHeader className="pb-2">
-                <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 mb-4">
-                    <item.icon className="h-6 w-6 text-primary" />
+                <div className="flex items-center justify-between">
+                    <CardDescription>{item.title}</CardDescription>
+                    <item.icon className="h-5 w-5 text-muted-foreground" />
                 </div>
-                <CardDescription>{item.title}</CardDescription>
             </CardHeader>
             <CardContent className="flex items-end justify-between">
                 <div className="text-4xl font-bold">{item.value}</div>
                 <Badge
-                variant={
-                    item.changeType === "positive" ? "default" : "destructive"
-                }
-                className={item.changeType === "positive" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}
+                    className={
+                        item.changeType === "positive"
+                        ? "bg-green-100 text-green-800 border-green-200"
+                        : "bg-red-100 text-red-800 border-red-200"
+                    }
+                    variant="outline"
                 >
                 {item.change}
                 </Badge>

@@ -36,35 +36,34 @@ export default function YearByYearChart() {
                 >
                     <XAxis type="number" hide domain={[0, 100]} />
                     <YAxis
-                    dataKey="year"
-                    type="category"
-                    tickLine={false}
-                    axisLine={false}
-                    tickMargin={10}
+                        dataKey="year"
+                        type="category"
+                        tickLine={false}
+                        axisLine={false}
+                        tickMargin={10}
                     />
                     <Tooltip
-                    content={({ active, payload }) => {
-                        if (active && payload && payload.length) {
-                        const total = payload.reduce((sum, item) => sum + (item.value || 0), 0);
-                        return (
-                            <div className="rounded-lg border bg-background p-2 shadow-sm">
-                            <div className="text-center font-bold mb-2">{payload[0].payload.year}</div>
-                            <div className="grid grid-cols-1 gap-2">
-                                {payload.map((p, i) => (
-                                <div key={i} className="flex justify-between items-center">
-                                    <div className="flex items-center">
-                                    <div className="w-2 h-2 rounded-full mr-2" style={{backgroundColor: p.color}}></div>
-                                    <span className="text-sm text-muted-foreground mr-2">{p.name}:</span>
+                        content={({ active, payload }) => {
+                            if (active && payload && payload.length) {
+                            return (
+                                <div className="rounded-lg border bg-background p-2 shadow-sm">
+                                <div className="text-center font-bold mb-2">{payload[0].payload.year}</div>
+                                <div className="grid grid-cols-1 gap-2">
+                                    {payload.map((p, i) => (
+                                    <div key={i} className="flex justify-between items-center">
+                                        <div className="flex items-center">
+                                        <div className="w-2 h-2 rounded-full mr-2" style={{backgroundColor: p.color}}></div>
+                                        <span className="text-sm text-muted-foreground mr-2">{p.name}:</span>
+                                        </div>
+                                        <span className="font-bold">{`${p.value}%`}</span>
                                     </div>
-                                    <span className="font-bold">{`${p.value}%`}</span>
+                                    ))}
                                 </div>
-                                ))}
-                            </div>
-                            </div>
-                        );
-                        }
-                        return null;
-                    }}
+                                </div>
+                            );
+                            }
+                            return null;
+                        }}
                     />
                     <Legend align="center" verticalAlign="bottom" wrapperStyle={{paddingTop: 20}} iconType="circle" />
                     <Bar dataKey="employedInDistrict" name="Employed in district" stackId="a" fill="hsl(var(--primary))">
