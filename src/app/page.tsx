@@ -8,12 +8,12 @@ import RetentionChart from "@/components/dashboard/retention-chart";
 import SummaryCards from "@/components/dashboard/summary-cards";
 import TurnoverChart from "@/components/dashboard/turnover-chart";
 import {
-  SidebarProvider,
   Sidebar,
   SidebarContent,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { BarChart, Briefcase, Users, LineChart } from "lucide-react";
 
@@ -22,11 +22,11 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState("retention-turnover-subject");
 
   return (
-    <SidebarProvider>
       <div className="flex min-h-screen w-full flex-col bg-muted/40">
         <Header />
         <div className="flex flex-1">
           <Sidebar className="hidden border-r md:flex md:flex-col">
+            <SidebarTrigger className="md:hidden" />
             <SidebarContent>
               <SidebarMenu style={{ marginTop: '65px' }}>
                 <SidebarMenuItem>
@@ -109,6 +109,5 @@ export default function Home() {
           </main>
         </div>
       </div>
-    </SidebarProvider>
   );
 }

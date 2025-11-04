@@ -1,3 +1,4 @@
+
 import {
   School,
   Download,
@@ -22,7 +23,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:px-6">
       <div className="flex items-center gap-2">
-        <SidebarTrigger className="md:hidden" />
+        
         <School className="h-6 w-6 text-primary" />
         <h1 className="text-lg font-semibold text-foreground">
           EduInsights Dashboard
