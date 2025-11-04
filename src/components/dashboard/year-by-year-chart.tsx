@@ -11,11 +11,11 @@ import {
 import { ChartContainer } from "@/components/ui/chart"
 
 const chartData = [
-  { year: 2020, employedInDistrict: 77, movedToAnotherDistrict: 11, employedInAnotherLEA: 12, total: 2 },
-  { year: 2021, employedInDistrict: 77, movedToAnotherDistrict: 12, employedInAnotherLEA: 11, total: 2 },
-  { year: 2022, employedInDistrict: 75, movedToAnotherDistrict: 11, employedInAnotherLEA: 14, total: 2 },
-  { year: 2023, employedInDistrict: 78, movedToAnotherDistrict: 6, employedInAnotherLEA: 16, total: 2 },
-  { year: 2024, employedInDistrict: 80, movedToAnotherDistrict: 5, employedInAnotherLEA: 15, total: 2 },
+  { year: 2020, employedInDistrict: 77, movedToAnotherDistrict: 11, employedInAnotherLEA: 12, total: 100 },
+  { year: 2021, employedInDistrict: 77, movedToAnotherDistrict: 12, employedInAnotherLEA: 11, total: 100 },
+  { year: 2022, employedInDistrict: 75, movedToAnotherDistrict: 11, employedInAnotherLEA: 14, total: 100 },
+  { year: 2023, employedInDistrict: 78, movedToAnotherDistrict: 6, employedInAnotherLEA: 16, total: 100 },
+  { year: 2024, employedInDistrict: 80, movedToAnotherDistrict: 5, employedInAnotherLEA: 15, total: 100 },
 ];
 
 
