@@ -17,7 +17,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
-export default function Header({ children }: { children?: React.ReactNode }) {
+export default function Header({ children, onDownloadReport }: { children?: React.ReactNode, onDownloadReport: () => void }) {
   const userAvatar = PlaceHolderImages.find((img) => img.id === "user-avatar");
 
   return (
@@ -31,7 +31,7 @@ export default function Header({ children }: { children?: React.ReactNode }) {
       </div>
 
       <div className="ml-auto flex items-center gap-4">
-        <Button variant="outline">
+        <Button variant="outline" onClick={onDownloadReport}>
           <Download className="mr-2 h-4 w-4" />
           Download Report
         </Button>

@@ -95,6 +95,33 @@ export default function Home() {
     setFilters(newFilters);
   };
 
+  const downloadReport = () => {
+    const dataToDownload = activeTab === 'retention-turnover-subject' ? districtData : [];
+    
+    if (dataToDownload.length === 0) {
+      alert("No data available to download for the current view.");
+      return;
+    }
+
+    const headers = Object.keys(dataToDownload[0]);
+    const csvContent = [
+      headers.join(','),
+      ...dataToDownload.map(row => headers.map(header => (row as any)[header]).join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    if (link.href) {
+      URL.revokeObjectURL(link.href);
+    }
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.setAttribute('download', 'district-report.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   useEffect(() => {
     if (Object.keys(filters).length > 0) {
       // Simulate data change on filter apply
@@ -108,7 +135,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
       <Sidebar>
-        <Header>
+        <Header onDownloadReport={downloadReport}>
           <SidebarTrigger className="md:hidden" />
         </Header>
         <div className="flex flex-1">
