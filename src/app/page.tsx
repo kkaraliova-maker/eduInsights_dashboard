@@ -132,7 +132,7 @@ const initialPipelineSourceData = [
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("retention-turnover-subject");
-  const [filters, setFilters] = useState({});
+  const [filters, setFilters] = useState<any>({});
 
   const [retentionData, setRetentionData] = useState(initialRetentionData);
   const [turnoverData, setTurnoverData] = useState(initialTurnoverData);
