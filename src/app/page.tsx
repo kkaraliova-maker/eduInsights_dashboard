@@ -104,11 +104,11 @@ const initialPlacementByStudentGroupData = [
 ];
 
 const initialYearByYearData = [
-    { year: '2020', employedInDistrict: 77, movedToAnotherDistrict: 11, employedInAnotherDistrict: 12 },
-    { year: '2021', employedInDistrict: 77, movedToAnotherDistrict: 12, employedInAnotherDistrict: 11 },
-    { year: '2022', employedInDistrict: 75, movedToAnotherDistrict: 11, employedInAnotherDistrict: 14 },
-    { year: '2023', employedInDistrict: 78, movedToAnotherDistrict: 6, employedInAnotherDistrict: 16 },
-    { year: '2024', employedInDistrict: 80, movedToAnotherDistrict: 5, employedInAnotherDistrict: 15 },
+    { year: '2020', "Employed in district": 77, "Moved to another district": 11, "Employed in another LEA": 12 },
+    { year: '2021', "Employed in district": 77, "Moved to another district": 12, "Employed in another LEA": 11 },
+    { year: '2022', "Employed in district": 75, "Moved to another district": 11, "Employed in another LEA": 14 },
+    { year: '2023', "Employed in district": 78, "Moved to another district": 6, "Employed in another LEA": 16 },
+    { year: '2024', "Employed in district": 80, "Moved to another district": 5, "Employed in another LEA": 15 },
 ];
 
 const initialPipelineStagesData = [
@@ -191,9 +191,9 @@ export default function Home() {
       // Tab 3
       setYearByYearData(initialYearByYearData.map(d => ({
         ...d,
-        employedInDistrict: d.employedInDistrict - Math.floor(Math.random() * 5),
-        movedToAnotherDistrict: d.movedToAnotherDistrict + Math.floor(Math.random() * 3),
-        employedInAnotherDistrict: d.employedInAnotherDistrict + Math.floor(Math.random() * 2),
+        "Employed in district": d["Employed in district"] - Math.floor(Math.random() * 5),
+        "Moved to another district": d["Moved to another district"] + Math.floor(Math.random() * 3),
+        "Employed in another LEA": d["Employed in another LEA"] + Math.floor(Math.random() * 2),
       })));
 
       // Tab 4
