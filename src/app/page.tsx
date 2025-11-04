@@ -115,6 +115,7 @@ export default function Home() {
                 <div className="space-y-6">
                   <Filters />
                   <TrendsSummaryCards />
+                  <YearByYearChart />
                 </div>
               )}
               {activeTab === 'pipeline-tracking' && (
