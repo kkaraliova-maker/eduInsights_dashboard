@@ -14,15 +14,6 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-const chartData = [
-  { subject: "Math", turnover: 12 },
-  { subject: "Science", turnover: 8 },
-  { subject: "History", turnover: 15 },
-  { subject: "English", turnover: 10 },
-  { subject: "Arts", turnover: 18 },
-  { subject: "P.E.", turnover: 5 },
-];
-
 const chartConfig = {
   turnover: {
     label: "Turnover",
@@ -30,7 +21,7 @@ const chartConfig = {
   },
 };
 
-export default function TurnoverChart() {
+export default function TurnoverChart({ data }: { data: any[] }) {
   return (
     <Card>
       <CardHeader>
@@ -41,7 +32,7 @@ export default function TurnoverChart() {
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
           <LineChart
             accessibilityLayer
-            data={chartData}
+            data={data}
             margin={{
               left: 12,
               right: 12,

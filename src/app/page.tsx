@@ -1,6 +1,6 @@
 
 'use client'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import DistrictDataTable from "@/components/dashboard/district-data-table";
 import Filters from "@/components/dashboard/filters";
 import Header from "@/components/dashboard/header";
@@ -26,9 +26,84 @@ import PipelineSummaryCards from '@/components/dashboard/pipeline-summary-cards'
 import PipelineStagesChart from '@/components/dashboard/pipeline-stages-chart';
 import PipelineSourceChart from '@/components/dashboard/pipeline-source-chart';
 
+const initialRetentionData = [
+  { subject: "Math", retention: 88, fill: "var(--color-retention)" },
+  { subject: "Science", retention: 92, fill: "var(--color-retention)" },
+  { subject: "History", retention: 85, fill: "var(--color-retention)" },
+  { subject: "English", retention: 90, fill: "var(--color-retention)" },
+  { subject: "Arts", retention: 82, fill: "var(--color-retention)" },
+  { subject: "P.E.", retention: 95, fill: "var(--color-retention)" },
+];
+
+const initialTurnoverData = [
+  { subject: "Math", turnover: 12 },
+  { subject: "Science", turnover: 8 },
+  { subject: "History", turnover: 15 },
+  { subject: "English", turnover: 10 },
+  { subject: "Arts", turnover: 18 },
+  { subject: "P.E.", turnover: 5 },
+];
+
+const initialDistrictData = [
+  {
+    district: "Northwood District",
+    teachers: 450,
+    retention: "88%",
+    attrition: "12%",
+    status: "Improving",
+  },
+  {
+    district: "South Valley Unified",
+    teachers: 320,
+    retention: "91%",
+    attrition: "9%",
+    status: "Stable",
+  },
+  {
+    district: "Eastside Charter",
+    teachers: 180,
+    retention: "82%",
+    attrition: "18%",
+    status: "Action Needed",
+  },
+  {
+    district: "Westgate Academy",
+    teachers: 300,
+    retention: "85%",
+    attrition: "15%",
+    status: "Stable",
+  },
+  {
+    district: "Bayview Public Schools",
+    teachers: 510,
+    retention: "89%",
+    attrition: "11%",
+    status: "Improving",
+  },
+];
+
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("retention-turnover-subject");
+  const [filters, setFilters] = useState({});
+
+  const [retentionData, setRetentionData] = useState(initialRetentionData);
+  const [turnoverData, setTurnoverData] = useState(initialTurnoverData);
+  const [districtData, setDistrictData] = useState(initialDistrictData);
+
+  const handleApplyFilters = (newFilters: any) => {
+    setFilters(newFilters);
+  };
+
+  useEffect(() => {
+    if (Object.keys(filters).length > 0) {
+      // Simulate data change on filter apply
+      setRetentionData(initialRetentionData.map(d => ({ ...d, retention: d.retention - Math.floor(Math.random() * 5) })));
+      setTurnoverData(initialTurnoverData.map(d => ({ ...d, turnover: d.turnover + Math.floor(Math.random() * 3) })));
+      const newDistrictData = [...initialDistrictData].sort(() => 0.5 - Math.random());
+      setDistrictData(newDistrictData.map(d => ({...d, teachers: d.teachers - Math.floor(Math.random() * 20)})))
+    }
+  }, [filters]);
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
@@ -88,20 +163,20 @@ export default function Home() {
           <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
               {activeTab === 'retention-turnover-subject' && (
                 <>
-                  <Filters />
+                  <Filters onApplyFilters={handleApplyFilters} />
                   <SummaryCards />
                   <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-2 lg:gap-6 mt-6">
-                    <RetentionChart />
-                    <TurnoverChart />
+                    <RetentionChart data={retentionData} />
+                    <TurnoverChart data={turnoverData} />
                   </div>
                   <div className="mt-6">
-                    <DistrictDataTable />
+                    <DistrictDataTable data={districtData} />
                   </div>
                 </>
               )}
               {activeTab === 'new-teacher-placement' && (
                 <>
-                  <Filters />
+                  <Filters onApplyFilters={handleApplyFilters}/>
                   <div className="grid gap-6 mt-6">
                    <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
                       <PlacementBySchoolLevelDonutChart />
@@ -116,14 +191,14 @@ export default function Home() {
               )}
               {activeTab === 'trends-over-time' && (
                 <div className="space-y-6">
-                  <Filters />
+                  <Filters onApplyFilters={handleApplyFilters}/>
                   <TrendsSummaryCards />
                   <YearByYearChart />
                 </div>
               )}
               {activeTab === 'pipeline-tracking' && (
                 <div className="space-y-6">
-                  <Filters />
+                  <Filters onApplyFilters={handleApplyFilters}/>
                   <PipelineSummaryCards />
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <PipelineStagesChart />

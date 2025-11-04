@@ -15,45 +15,15 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 
-const tableData = [
-  {
-    district: "Northwood District",
-    teachers: 450,
-    retention: "88%",
-    attrition: "12%",
-    status: "Improving",
-  },
-  {
-    district: "South Valley Unified",
-    teachers: 320,
-    retention: "91%",
-    attrition: "9%",
-    status: "Stable",
-  },
-  {
-    district: "Eastside Charter",
-    teachers: 180,
-    retention: "82%",
-    attrition: "18%",
-    status: "Action Needed",
-  },
-  {
-    district: "Westgate Academy",
-    teachers: 300,
-    retention: "85%",
-    attrition: "15%",
-    status: "Stable",
-  },
-  {
-    district: "Bayview Public Schools",
-    teachers: 510,
-    retention: "89%",
-    attrition: "11%",
-    status: "Improving",
-  },
-];
+type DistrictData = {
+  district: string;
+  teachers: number;
+  retention: string;
+  attrition: string;
+  status: string;
+};
 
-export default function DistrictDataTable() {
+export default function DistrictDataTable({ data }: { data: DistrictData[] }) {
   return (
     <Card>
       <CardHeader>
@@ -74,7 +44,7 @@ export default function DistrictDataTable() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {tableData.map((row) => (
+            {data.map((row) => (
               <TableRow key={row.district}>
                 <TableCell className="font-medium">{row.district}</TableCell>
                 <TableCell className="text-center">{row.teachers}</TableCell>

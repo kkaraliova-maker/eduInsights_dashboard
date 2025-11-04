@@ -1,3 +1,6 @@
+
+'use client';
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -61,7 +64,17 @@ const filterGroups = [
   },
 ];
 
-export default function Filters() {
+export default function Filters({ onApplyFilters }: { onApplyFilters: (filters: any) => void }) {
+  const [selectedFilters, setSelectedFilters] = useState<Record<string, string>>({});
+
+  const handleSelectChange = (id: string, value: string) => {
+    setSelectedFilters(prev => ({ ...prev, [id]: value }));
+  };
+
+  const handleApply = () => {
+    onApplyFilters(selectedFilters);
+  };
+
   return (
     <Card>
       <CardContent className="p-4">
@@ -69,13 +82,13 @@ export default function Filters() {
           {filterGroups.map((group) => (
             <div key={group.id} className="grid w-full items-center gap-1.5">
               <Label htmlFor={group.id} className="text-xs">{group.label}</Label>
-              <Select>
+              <Select onValueChange={(value) => handleSelectChange(group.id, value)}>
                 <SelectTrigger id={group.id}>
                   <SelectValue placeholder={group.placeholder} />
                 </SelectTrigger>
                 <SelectContent>
                   {group.options.map((option) => (
-                    <SelectItem key={option} value={option.toLowerCase().replace(" ", "-")}>
+                    <SelectItem key={option} value={option.toLowerCase().replace(/[\s/]/g, "-")}>
                       {option}
                     </SelectItem>
                   ))}
@@ -85,7 +98,7 @@ export default function Filters() {
           ))}
         </div>
         <div className="flex justify-end mt-4">
-          <Button>Apply Filters</Button>
+          <Button onClick={handleApply}>Apply Filters</Button>
         </div>
       </CardContent>
     </Card>

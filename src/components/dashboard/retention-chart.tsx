@@ -14,15 +14,6 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-const chartData = [
-  { subject: "Math", retention: 88, fill: "var(--color-retention)" },
-  { subject: "Science", retention: 92, fill: "var(--color-retention)" },
-  { subject: "History", retention: 85, fill: "var(--color-retention)" },
-  { subject: "English", retention: 90, fill: "var(--color-retention)" },
-  { subject: "Arts", retention: 82, fill: "var(--color-retention)" },
-  { subject: "P.E.", retention: 95, fill: "var(--color-retention)" },
-];
-
 const chartConfig = {
   retention: {
     label: "Retention",
@@ -30,7 +21,7 @@ const chartConfig = {
   },
 };
 
-export default function RetentionChart() {
+export default function RetentionChart({ data }: { data: any[] }) {
   return (
     <Card>
       <CardHeader>
@@ -39,7 +30,7 @@ export default function RetentionChart() {
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
-          <BarChart accessibilityLayer data={chartData}>
+          <BarChart accessibilityLayer data={data}>
             <CartesianGrid vertical={false} />
             <XAxis
               dataKey="subject"
