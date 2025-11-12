@@ -86,7 +86,7 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
               dataKey="value"
               nameKey="name"
               innerRadius={60}
-              strokeWidth={24}
+              strokeWidth={32}
             >
              <text
                 x="50%"
