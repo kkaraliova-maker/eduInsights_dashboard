@@ -100,7 +100,7 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
             </Pie>
             <ChartLegend
                 content={<ChartLegendContent nameKey="name" />}
-                className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-start"
+                className="-translate-y-2 grid grid-cols-2 gap-x-6 gap-y-1 [&>*]:justify-start"
             />
           </PieChart>
         </ChartContainer>
