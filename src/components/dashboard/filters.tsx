@@ -71,7 +71,7 @@ export default function Filters({ onApplyFilters }: { onApplyFilters: (filters: 
   return (
     <Card>
       <CardContent className="p-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-8 gap-4 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-7 gap-4 items-center">
           {filterGroups.map((group) => (
             <div key={group.id} className="grid w-full items-center gap-1.5">
               <Label htmlFor={group.id} className="text-xs">{group.label}</Label>
