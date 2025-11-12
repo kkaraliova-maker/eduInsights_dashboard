@@ -55,12 +55,6 @@ const filterGroups = [
     placeholder: "Select grade",
     options: ["K-5", "6-8", "9-12"],
   },
-  {
-    label: "Educator Demographics",
-    id: "demographics",
-    placeholder: "Select demographic",
-    options: ["Gender", "Ethnicity", "Age Group"],
-  },
 ];
 
 export default function Filters({ onApplyFilters }: { onApplyFilters: (filters: any) => void }) {
