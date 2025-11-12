@@ -57,7 +57,7 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
       <CardContent className="flex flex-col items-center gap-4">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square h-[250px]"
+          className="mx-auto h-[300px] w-full"
         >
           <PieChart>
             <ChartTooltip
