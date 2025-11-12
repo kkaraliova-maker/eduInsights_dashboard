@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Pie, PieChart } from "recharts"
+import { Pie, PieChart, Legend } from "recharts"
 
 import {
   Card,
@@ -13,6 +13,8 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
 } from "@/components/ui/chart"
 
   const chartConfig = {
@@ -42,10 +44,10 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
       <CardHeader>
         <CardTitle>Percent of placements by student group served</CardTitle>
       </CardHeader>
-      <CardContent className="flex justify-center">
+      <CardContent className="flex flex-col items-center gap-4">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square h-[300px]"
+          className="mx-auto aspect-square h-[250px]"
         >
           <PieChart>
             <ChartTooltip
@@ -56,12 +58,16 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
               data={data}
               dataKey="value"
               nameKey="name"
-              innerRadius={80}
+              innerRadius={60}
               strokeWidth={5}
             >
             </Pie>
           </PieChart>
         </ChartContainer>
+        <ChartLegend
+          content={<ChartLegendContent nameKey="name" />}
+          className="-mt-4 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-start"
+        />
       </CardContent>
     </Card>
   )

@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Pie, PieChart } from "recharts"
+import { Pie, PieChart, Legend } from "recharts"
 
 import {
   Card,
@@ -14,6 +14,8 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
 } from "@/components/ui/chart"
 import { useMemo } from "react"
 
@@ -23,28 +25,28 @@ const chartConfig = {
     label: "Placements",
   },
   General: {
-    label: "General (61.5%)",
+    label: "General",
   },
   Special: {
-    label: "Special (14.0%)",
+    label: "Special",
   },
   "Bilingual/ESL": {
-    label: "Bilingual/ESL (6.9%)",
+    label: "Bilingual/ESL",
   },
   CTE: {
-    label: "CTE (5.5%)",
+    label: "CTE",
   },
   Other: {
-    label: "Other (4.8%)",
+    label: "Other",
   },
   "No data": {
-    label: "No data (3.0%)",
+    label: "No data",
   },
   Compensatory: {
-    label: "Compensatory (2.3%)",
+    label: "Compensatory",
   },
   "Gifted and talented": {
-    label: "Gifted and talented (2.0%)",
+    label: "Gifted and talented",
   },
 }
 
@@ -62,10 +64,10 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
           programs and levels.
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex justify-center">
+      <CardContent className="flex flex-col items-center gap-4">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square h-[300px]"
+          className="mx-auto aspect-square h-[250px]"
         >
           <PieChart>
             <ChartTooltip
@@ -76,7 +78,7 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
               data={data}
               dataKey="value"
               nameKey="name"
-              innerRadius={80}
+              innerRadius={60}
               strokeWidth={5}
             >
             </Pie>
@@ -85,12 +87,16 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
                 y="50%"
                 textAnchor="middle"
                 dominantBaseline="middle"
-                className="text-3xl font-bold"
+                className="fill-foreground text-3xl font-bold"
               >
                 {totalPlacements.toLocaleString()}
               </text>
           </PieChart>
         </ChartContainer>
+        <ChartLegend
+            content={<ChartLegendContent nameKey="name" />}
+            className="-mt-4 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-start"
+        />
       </CardContent>
     </Card>
   )
