@@ -14,6 +14,8 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
 } from "@/components/ui/chart"
 
   const chartConfig = {
@@ -22,18 +24,23 @@ import {
     },
     Elementary: {
         label: "Elementary",
+        color: "hsl(var(--primary))",
       },
     "High School": {
         label: "High School",
+        color: "hsl(var(--chart-2))",
       },
     "Middle School": {
         label: "Middle School",
+        color: "hsl(var(--chart-3))",
       },
     "Multi-level": {
         label: "Multi-level",
+        color: "hsl(var(--chart-4))",
       },
     "No data": {
         label: "No data",
+        color: "hsl(var(--muted))",
       },
   }
 
@@ -74,6 +81,10 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
                 {totalPlacements.toLocaleString()}
               </text>
             </Pie>
+            <ChartLegend
+                content={<ChartLegendContent nameKey="name" />}
+                className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
+            />
           </PieChart>
         </ChartContainer>
       </CardContent>

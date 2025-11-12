@@ -14,6 +14,8 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
 } from "@/components/ui/chart"
 import { useMemo } from "react"
 
@@ -23,27 +25,35 @@ const chartConfig = {
   },
   General: {
     label: "General",
+    color: "hsl(var(--primary))",
   },
   Special: {
     label: "Special",
+    color: "hsl(var(--chart-2))",
   },
   "Bilingual/ESL": {
     label: "Bilingual/ESL",
+    color: "hsl(var(--chart-3))",
   },
   CTE: {
     label: "CTE",
+    color: "hsl(var(--chart-4))",
   },
   Other: {
     label: "Other",
+    color: "hsl(var(--chart-5))",
   },
   "No data": {
     label: "No data",
+    color: "hsl(var(--muted))",
   },
   Compensatory: {
     label: "Compensatory",
+    color: "hsl(var(--accent))",
   },
   "Gifted and talented": {
     label: "Gifted and talented",
+    color: "hsl(var(--destructive))",
   },
 }
 
@@ -88,6 +98,10 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
                 {totalPlacements.toLocaleString()}
               </text>
             </Pie>
+            <ChartLegend
+                content={<ChartLegendContent nameKey="name" />}
+                className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
+            />
           </PieChart>
         </ChartContainer>
       </CardContent>
