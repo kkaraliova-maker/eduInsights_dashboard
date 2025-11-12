@@ -92,7 +92,7 @@ const initialPlacementBySchoolLevelData = [
     { name: "Other", value: 4378, fill: "hsl(var(--chart-5))" },
     { name: "No data", value: 2754, fill: "hsl(var(--muted))" },
     { name: "Compensatory", value: 2123, fill: "hsl(var(--accent))" },
-    { name: "Gifted and talented", value: 1543, fill: "hsl(var(--destructive))" },
+    { name: "Gifted/Talented", value: 1543, fill: "hsl(var(--destructive))" },
 ];
 
 const initialPlacementByStudentGroupData = [

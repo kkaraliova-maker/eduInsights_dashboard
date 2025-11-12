@@ -86,9 +86,3 @@ body {
     @apply bg-background text-foreground;
   }
 }
-
-@layer utilities {
-    .\[\&\>\*\]\:basis-1\/4 > * {
-        flex-basis: initial;
-    }
-}

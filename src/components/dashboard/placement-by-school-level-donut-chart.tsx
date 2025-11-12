@@ -51,8 +51,8 @@ const chartConfig = {
     label: "Compensatory",
     color: "hsl(var(--accent))",
   },
-  "Gifted and talented": {
-    label: "Gifted and talented",
+  "Gifted/Talented": {
+    label: "Gifted/Talented",
     color: "hsl(var(--destructive))",
   },
 }
@@ -74,7 +74,7 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
       <CardContent className="flex flex-col items-center gap-4">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto h-[300px] w-full"
+          className="mx-auto aspect-square h-full max-h-[300px]"
         >
           <PieChart>
             <ChartTooltip
