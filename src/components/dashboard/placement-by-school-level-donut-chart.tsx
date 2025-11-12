@@ -81,7 +81,6 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
               innerRadius={60}
               strokeWidth={5}
             >
-            </Pie>
              <text
                 x="50%"
                 y="50%"
@@ -91,6 +90,7 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
               >
                 {totalPlacements.toLocaleString()}
               </text>
+            </Pie>
               <ChartLegend
                 content={<ChartLegendContent nameKey="name" />}
                 className="-mt-4 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-start"
