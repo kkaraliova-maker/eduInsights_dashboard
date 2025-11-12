@@ -69,7 +69,7 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
               dataKey="value"
               nameKey="name"
               innerRadius={60}
-              strokeWidth={5}
+              strokeWidth={8}
             >
             <text
                 x="50%"
