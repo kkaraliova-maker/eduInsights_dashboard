@@ -14,8 +14,6 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
 } from "@/components/ui/chart"
 
   const chartConfig = {
@@ -76,10 +74,6 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
                 {totalPlacements.toLocaleString()}
               </text>
             </Pie>
-            <ChartLegend
-                content={<ChartLegendContent nameKey="name" />}
-                className="-mt-4 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-start"
-            />
           </PieChart>
         </ChartContainer>
       </CardContent>

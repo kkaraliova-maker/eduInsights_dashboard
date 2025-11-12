@@ -14,11 +14,8 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
 } from "@/components/ui/chart"
 import { useMemo } from "react"
-
 
 const chartConfig = {
   value: {
@@ -91,10 +88,6 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
                 {totalPlacements.toLocaleString()}
               </text>
             </Pie>
-              <ChartLegend
-                content={<ChartLegendContent nameKey="name" />}
-                className="-mt-4 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-start"
-              />
           </PieChart>
         </ChartContainer>
       </CardContent>
