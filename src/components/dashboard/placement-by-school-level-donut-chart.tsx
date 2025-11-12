@@ -57,6 +57,10 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
     <Card>
       <CardHeader>
         <CardTitle>Percent of placements by school level</CardTitle>
+        <CardDescription>
+          Distribution of new teacher placements across different school
+          programs and levels.
+        </CardDescription>
       </CardHeader>
       <CardContent className="flex justify-center">
         <ChartContainer
