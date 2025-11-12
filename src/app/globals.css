@@ -89,6 +89,6 @@ body {
 
 @layer utilities {
     .\[\&\>\*\]\:basis-1\/4 > * {
-        flex-basis: auto;
+        flex-basis: initial;
     }
 }
