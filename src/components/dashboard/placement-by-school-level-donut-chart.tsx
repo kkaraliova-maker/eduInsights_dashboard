@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Pie, PieChart, Legend } from "recharts"
+import { Pie, PieChart } from "recharts"
 
 import {
   Card,
@@ -91,12 +91,12 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
               >
                 {totalPlacements.toLocaleString()}
               </text>
+              <ChartLegend
+                content={<ChartLegendContent nameKey="name" />}
+                className="-mt-4 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-start"
+              />
           </PieChart>
         </ChartContainer>
-        <ChartLegend
-            content={<ChartLegendContent nameKey="name" />}
-            className="-mt-4 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-start"
-        />
       </CardContent>
     </Card>
   )
