@@ -54,10 +54,10 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
       <CardHeader>
         <CardTitle>Percent of placements by student group served</CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col items-center gap-4">
+      <CardContent>
         <ChartContainer
           config={chartConfig}
-          className="mx-auto h-[300px] w-full"
+          className="mx-auto h-[350px] w-full"
         >
           <PieChart>
             <ChartTooltip
@@ -74,7 +74,7 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
             </Pie>
             <ChartLegend
                 content={<ChartLegendContent nameKey="name" />}
-                className="-translate-y-2 flex-wrap justify-center gap-x-4 gap-y-1"
+                className="flex flex-wrap justify-center gap-x-4 gap-y-2 [&>*]:basis-auto"
             />
           </PieChart>
         </ChartContainer>

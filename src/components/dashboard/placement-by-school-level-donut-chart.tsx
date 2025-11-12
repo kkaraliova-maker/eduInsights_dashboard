@@ -17,7 +17,6 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from "@/components/ui/chart"
-import { useMemo } from "react"
 
 const chartConfig = {
   value: {
@@ -68,10 +67,10 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
           programs and levels.
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col items-center gap-4">
+      <CardContent>
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square h-full max-h-[300px]"
+          className="mx-auto aspect-square h-full max-h-[350px]"
         >
           <PieChart>
             <ChartTooltip
@@ -84,14 +83,13 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
               nameKey="name"
               innerRadius={60}
               strokeWidth={32}
-            >
-            </Pie>
+            />
+            <ChartLegend
+                content={<ChartLegendContent nameKey="name" />}
+                className="flex flex-wrap justify-center gap-x-4 gap-y-2 [&>*]:basis-auto"
+            />
           </PieChart>
         </ChartContainer>
-        <ChartLegend
-            content={<ChartLegendContent nameKey="name" />}
-            className="-translate-y-2 flex-wrap justify-center gap-x-4 gap-y-1 [&>*]:basis-1/4 [&>*]:justify-center"
-        />
       </CardContent>
     </Card>
   )
