@@ -1,6 +1,6 @@
 "use client"
 
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts"
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } from "recharts"
 import {
   Card,
   CardContent,
@@ -25,12 +25,13 @@ export default function PipelineStagesChart({ data }: { data: any[] }) {
       </CardHeader>
       <CardContent>
         <ChartContainer config={{}} className="h-[300px] w-full">
-            <BarChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+            <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="name" />
                 <YAxis />
                 <Tooltip content={<ChartTooltipContent />} />
                 <Bar dataKey="value" name="Candidates">
+                  <LabelList dataKey="value" position="top" />
                 </Bar>
             </BarChart>
         </ChartContainer>
