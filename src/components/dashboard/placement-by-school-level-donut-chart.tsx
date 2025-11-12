@@ -52,15 +52,12 @@ const chartConfig = {
     color: "hsl(var(--accent))",
   },
   "Gifted/Talented": {
-    label: "Gifted and talented",
+    label: "Gifted/Talented",
     color: "hsl(var(--destructive))",
   },
 }
 
 export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[] }) {
-    const totalPlacements = useMemo(() => {
-        return data.reduce((acc, curr) => acc + curr.value, 0);
-    }, [data]);
 
   return (
     <Card>
@@ -89,12 +86,12 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
               strokeWidth={32}
             >
             </Pie>
-            <ChartLegend
-                content={<ChartLegendContent nameKey="name" />}
-                className="-translate-y-2 flex-wrap justify-center gap-x-4 gap-y-1"
-            />
           </PieChart>
         </ChartContainer>
+        <ChartLegend
+            content={<ChartLegendContent nameKey="name" />}
+            className="-translate-y-2 flex-wrap justify-center gap-x-4 gap-y-1 [&>*]:basis-1/4 [&>*]:justify-center"
+        />
       </CardContent>
     </Card>
   )

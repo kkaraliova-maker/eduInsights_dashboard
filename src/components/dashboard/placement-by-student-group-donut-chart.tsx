@@ -71,19 +71,10 @@ export default function PlacementByStudentGroupDonutChart({ data }: { data: any[
               innerRadius={60}
               strokeWidth={32}
             >
-            <text
-                x="50%"
-                y="50%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                className="fill-foreground text-3xl font-bold"
-              >
-                {totalPlacements.toLocaleString()}
-              </text>
             </Pie>
             <ChartLegend
                 content={<ChartLegendContent nameKey="name" />}
-                className="-translate-y-2 grid grid-cols-2 gap-x-6 gap-y-1 [&>*]:justify-start"
+                className="-translate-y-2 flex-wrap justify-center gap-x-4 gap-y-1"
             />
           </PieChart>
         </ChartContainer>
