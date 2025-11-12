@@ -52,7 +52,7 @@ const chartConfig = {
     color: "hsl(var(--accent))",
   },
   "Gifted/Talented": {
-    label: "Gifted/Talented",
+    label: "Gifted and talented",
     color: "hsl(var(--destructive))",
   },
 }
@@ -88,19 +88,10 @@ export default function PlacementBySchoolLevelDonutChart({ data }: { data: any[]
               innerRadius={60}
               strokeWidth={32}
             >
-             <text
-                x="50%"
-                y="50%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                className="fill-foreground text-3xl font-bold"
-              >
-                {totalPlacements.toLocaleString()}
-              </text>
             </Pie>
             <ChartLegend
                 content={<ChartLegendContent nameKey="name" />}
-                className="-translate-y-2 flex flex-wrap justify-center gap-x-4 gap-y-1"
+                className="-translate-y-2 flex-wrap justify-center gap-x-4 gap-y-1"
             />
           </PieChart>
         </ChartContainer>
