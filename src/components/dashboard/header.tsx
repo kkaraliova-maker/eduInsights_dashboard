@@ -1,5 +1,3 @@
-
-
 import {
   School,
   Download,
@@ -30,7 +28,18 @@ export default function Header({ children, onDownloadReport }: { children?: Reac
         </h1>
       </div>
 
-      <div className="ml-auto flex items-center gap-4">
+      <div className="flex-1 flex justify-center">
+        <Button
+          variant="destructive"
+          asChild
+        >
+          <a href="https://aristeksystems.com/portfolio/building-staff-insights-dashboards-for-a-state-education-agency" target="_blank" rel="noopener noreferrer">
+            Back to Aristek Systems portfolio
+          </a>
+        </Button>
+      </div>
+
+      <div className="flex items-center gap-4">
         <Button variant="outline" onClick={onDownloadReport}>
           <Download className="mr-2 h-4 w-4" />
           Download Report
